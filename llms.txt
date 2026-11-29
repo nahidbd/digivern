@@ -2,7 +2,7 @@
 
 > Global news and intelligence on e-governance, digital public infrastructure (digital ID, digital payments, data exchange, civil registration), AI governance, cybersecurity and the digitalisation of sectors (fintech and payments, health, education, agriculture, social protection, telecom, trade, energy). Every item is written from original sources (governments, central banks, regulators, UN agencies, the World Bank, expert bodies and major media) and links to them. Free for everyone; content in English, with French, Spanish and Arabic versions of recent news.
 
-Updated 28 Nov 2026. 171 news items, 6 in-depth analyses, 30 full country profiles and pages for all 193 UN member states, 74 upcoming events and 88 open grants, fellowships and jobs.
+Updated 29 Nov 2026. 177 news items, 6 in-depth analyses, 31 full country profiles and pages for all 193 UN member states, 75 upcoming events and 92 open grants, fellowships and jobs.
 
 ## Main sections
 - [News](https://govtec.org/news/): daily news, newest first
@@ -27,6 +27,12 @@ Updated 28 Nov 2026. 171 news items, 6 in-depth analyses, 30 full country profil
 - [A health card for 200 million people: what Bangladesh can learn from India, the UK and Singapore](https://govtec.org/analysis/a2/) (2 Nov 2026): Bangladesh has promised every citizen an e-health card by 2028, linked to a national health database, and has doubled its health budget. Other countries show that the card is the easy part. Linking records, getting…
 
 ## Latest news
+- [China issues rules for a national blockchain-based digital identity system, taking effect on 1 March 2027](https://govtec.org/news/n172/) (27 Nov 2026)
+- [Australia’s Senate passes a digital duty of care law, with fines of up to 5% of global revenue for platforms](https://govtec.org/news/n173/) (27 Nov 2026)
+- [Florida will require ID.me face and ID checks for people applying for food aid, cash assistance and Medicaid](https://govtec.org/news/n174/) (25–27 Nov 2026)
+- [MTN seeks banking and financial licences in Nigeria, Ghana and Rwanda to move its mobile money arm into lending](https://govtec.org/news/n175/) (26 Nov 2026)
+- [Moldova’s parliament backs a free, voluntary digital identity wallet on the EVO government app in first reading](https://govtec.org/news/n176/) (26 Nov 2026)
+- [Italy’s cabinet moves to allow each citizen only one personal SPID digital identity to curb fraud](https://govtec.org/news/n177/) (26 Nov 2026)
 - [Sri Lanka’s state fuel company says automation and an AI dispatch queue helped cut its staff from 3,292 to 2,031](https://govtec.org/news/n169/) (27 Nov 2026)
 - [Somalia moves aviation licensing online with SOFIA, a platform aligned with East African safety oversight rules](https://govtec.org/news/n171/) (26–27 Nov 2026)
 - [Maharashtra launches 174 online services across three state portals and gives departments until 26 January to go digital](https://govtec.org/news/n170/) (26–27 Nov 2026)
@@ -46,9 +52,3 @@ Updated 28 Nov 2026. 171 news items, 6 in-depth analyses, 30 full country profil
 - [Kenya’s bank-owned Pesalink network adds till, Paybill and QR payments for shops, taking on M-PESA’s merchant business](https://govtec.org/news/n154/) (24 Nov 2026)
 - [Hong Kong cuts Gleneagles Hospital off its eHealth record-sharing system after hackers reached patient data through the hospital's app](https://govtec.org/news/n155/) (24 Nov 2026)
 - [Chile delays its new personal data protection law to 15 October 2027 and enlarges the board of the future data protection agency](https://govtec.org/news/n156/) (23 Nov 2026)
-- [Central banks of four Central Asian states and Azerbaijan back a plan to link their national QR payment systems](https://govtec.org/news/n162/) (23 Nov 2026)
-- [India’s central bank proposes a ’Stop Switch’ and an optional trusted-person approval to cut digital banking fraud](https://govtec.org/news/n146/) (23 Nov 2026)
-- [Egypt’s central bank brings tokenised card payments to Android phones, after 292 million transactions through Apple Pay](https://govtec.org/news/n147/) (23 Nov 2026)
-- [Nigeria’s $500 million World Bank farm loan pays states only if they set up rules for a common digital farmer registry and other reforms](https://govtec.org/news/n148/) (23 Nov 2026)
-- [UN weapons treaty talks end without a mandate to negotiate a ban on autonomous weapons, giving experts until 2028 instead](https://govtec.org/news/n149/) (21–23 Nov 2026)
-- [World’s privacy regulators adopt 11 principles for AI tools in schools, including a model charter and limits on using pupils’ data](https://govtec.org/news/n150/) (20–23 Nov 2026)
