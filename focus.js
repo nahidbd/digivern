@@ -32,7 +32,7 @@ const MONTHS = [
     factsNote:'Population from the final 2024 census; other basic facts are general reference information.',
     keynums:[
       {v:'45.9 million',l:'people counted in the 2024 national census',c:2},
-      {v:'150 of 193',l:'Uganda’s rank in the UN E-Government Development Index 2024 (score 0.446)',c:1},
+      {v:'145 of 194',l:'Uganda’s rank in the UN E-Government Development Index 2026 (score 0.551), up from 150th of 193 in 2024',c:21},
       {v:'35 million',l:'people in the national ID system after the 2025–26 mass registration',c:3},
       {v:'38 million',l:'active mobile money customers, July 2026',c:10},
       {v:'UGX 1.66 tn',l:'five-year cost of the National Data Strategy launched in October 2026',c:5},
@@ -48,14 +48,14 @@ const MONTHS = [
       {type:'iconArray', title:'ID cards: printed is not delivered', pct:35.5, icon:'card', big:'35.5%', label:'of national ID cards shipped to districts had been collected by 8 February 2026: 2.58 million of 7.26 million', c:3, legend:['Collected','Waiting']},
       {type:'stats', title:'Trust and access', items:[{icon:'wifi', v:'4 days', l:'near-total internet blackout around the January 2026 election', c:14},{icon:'coin', v:'UGX 1.4 tn', l:'in expected transactions stalled during the blackout, per Unwanted Witness', c:14},{icon:'law', v:'~14,000', l:'organisations registered with the data protection office, against an estimated 500,000+ handling personal data', c:12}]}]},
     charts:[
-      {title:'Uganda’s UN E-Government rank, 2003–2024',sub:'Rank among UN member states; a lower number is better',type:'bar',fmt:'int',
-       rows:[['2003',119],['2008',133],['2012',143],['2014',156],['2016',128],['2018',135],['2020',137],['2022',144],['2024',150,'hl']],c:[1]},
+      {title:'Uganda’s UN E-Government rank, 2003–2026',sub:'Rank among countries assessed (193 UN member states; 194 countries in 2026); a lower number is better',type:'bar',fmt:'int',
+       rows:[['2003',119],['2008',133],['2012',143],['2014',156],['2016',128],['2018',135],['2020',137],['2022',144],['2024',150],['2026',145,'hl']],c:[1,21]},
       {title:'National ID mass registration, results at 8 February 2026',sub:'Share of each target reached, per cent',type:'bar',fmt:'dec',
        rows:[['Legacy records migrated',100],['Renewals and updates (target 15.8 m)',90.5],['New registrations (target 17.2 m)',37.3,'hl'],['Shipped cards collected by citizens',35.5,'hl']],c:[3]}
     ],
     body:[
       {h:'Why Uganda, why now',p:[
-        'Uganda is a useful test of what happens when a government invests in the building blocks of digital public infrastructure but the wider environment does not keep pace. Its score in the UN E-Government Development Index, 0.446, is above the African average of 0.425 but well below the world average of 0.638 [7]. Its rank has slipped at each survey since 2016, from 128th to 150th [1]. The online services score is the strongest part of the index (0.607); telecommunications infrastructure is the weakest (0.230) [1].',
+        'Uganda is a useful test of what happens when a government invests in the building blocks of digital public infrastructure but the wider environment does not keep pace. Its score in the UN E-Government Development Index, 0.446, is above the African average of 0.425 but well below the world average of 0.638 [7]. Its rank slipped at each survey from 2016 to 2024, from 128th to 150th [1]; in the 2026 survey it climbed five places to 145th of 194, with a score of 0.551 against a new world average of 0.6675 [21]. The online services score is the strongest part of the index (0.607); telecommunications infrastructure is the weakest (0.230) [1].',
         'Officials point to progress on the government side: a 4,387 km national backbone, the UGhub integration platform and the UGPass digital identity and e-signature service. They acknowledge weak integration between systems, limited digital skills, cyber risks and tight funding [6]. October 2026 brought two signals of where the government wants to go next: Kampala hosted the 4th Digital Government Africa summit on 6–8 October [6], and the Ministry of ICT and National Guidance launched a National Data Strategy for 2026/27–2030/31 [5].'
       ]},
       {h:'Identity: almost everyone on the register, but cards and newcomers lag',p:[
@@ -145,7 +145,8 @@ const MONTHS = [
       ['Uganda and South Korea explore AI and digital transformation partnership','TechAfrica News, 15 Oct 2026','https://techafricanews.com/2026/10/15/uganda-south-korea-ai-digital-transformation-partnership/'],
       ['MAAIF unveils strategic blueprints to transform Uganda’s agriculture by 2030','Publicist East Africa, 5 Jan 2026','https://publicisteastafrica.com/maaif-unveils-strategic-blueprints-to-transform-ugandas-agriculture-by-2030/'],
       ['New URSB mobile App aims to end long queues, boost business formalisation','Daily Monitor, 5 Nov 2026','https://www.monitor.co.ug/uganda/news/national/new-ursb-mobile-app-aims-to-end-long-queues-boost-business-formalisation-5659420'],
-      ['EAC member states plot to reduce dollar dependence','Parliament of Uganda (via APO Group), 3 Nov 2026','https://www.africa-newsroom.com/press/uganda-east-african-community-affairs-eac-member-states-plot-to-reduce-dollar-dependence?lang=en']
+      ['EAC member states plot to reduce dollar dependence','Parliament of Uganda (via APO Group), 3 Nov 2026','https://www.africa-newsroom.com/press/uganda-east-african-community-affairs-eac-member-states-plot-to-reduce-dollar-dependence?lang=en'],
+      ['United Nations E-Government Survey 2026, annex: EGDI 2026 by countries','UN DESA, 2026','https://desapublications.un.org/file/23141/download']
     ]
   },
   sector:{
