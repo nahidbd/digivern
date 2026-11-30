@@ -1,4 +1,9 @@
 https://govtec.org/
+https://govtec.org/news/n181/
+https://govtec.org/news/n182/
+https://govtec.org/news/n180/
+https://govtec.org/news/n178/
+https://govtec.org/news/n179/
 https://govtec.org/news/n172/
 https://govtec.org/news/n173/
 https://govtec.org/news/n174/
@@ -189,6 +194,7 @@ https://govtec.org/countries/bangladesh/
 https://govtec.org/countries/bhutan/
 https://govtec.org/countries/brazil/
 https://govtec.org/countries/canada/
+https://govtec.org/countries/china/
 https://govtec.org/countries/egypt/
 https://govtec.org/countries/estonia/
 https://govtec.org/countries/germany/
@@ -284,6 +290,7 @@ https://govtec.org/events/e25/
 https://govtec.org/events/e7/
 https://govtec.org/events/e44/
 https://govtec.org/events/e35/
+https://govtec.org/events/e96/
 https://govtec.org/events/e45/
 https://govtec.org/events/e60/
 https://govtec.org/events/e8/
@@ -416,7 +423,6 @@ https://govtec.org/countries/cameroon/
 https://govtec.org/countries/central-african-republic/
 https://govtec.org/countries/chad/
 https://govtec.org/countries/chile/
-https://govtec.org/countries/china/
 https://govtec.org/countries/colombia/
 https://govtec.org/countries/comoros/
 https://govtec.org/countries/costa-rica/
@@ -556,6 +562,11 @@ https://govtec.org/regions/europe/
 https://govtec.org/regions/middle-east/
 https://govtec.org/regions/global/
 https://govtec.org/regions/
+https://govtec.org/fr/news/n181/
+https://govtec.org/fr/news/n182/
+https://govtec.org/fr/news/n180/
+https://govtec.org/fr/news/n178/
+https://govtec.org/fr/news/n179/
 https://govtec.org/fr/news/n172/
 https://govtec.org/fr/news/n173/
 https://govtec.org/fr/news/n174/
@@ -614,6 +625,11 @@ https://govtec.org/fr/regions/europe/
 https://govtec.org/fr/regions/middle-east/
 https://govtec.org/fr/regions/global/
 https://govtec.org/fr/
+https://govtec.org/es/news/n181/
+https://govtec.org/es/news/n182/
+https://govtec.org/es/news/n180/
+https://govtec.org/es/news/n178/
+https://govtec.org/es/news/n179/
 https://govtec.org/es/news/n172/
 https://govtec.org/es/news/n173/
 https://govtec.org/es/news/n174/
@@ -672,6 +688,11 @@ https://govtec.org/es/regions/europe/
 https://govtec.org/es/regions/middle-east/
 https://govtec.org/es/regions/global/
 https://govtec.org/es/
+https://govtec.org/ar/news/n181/
+https://govtec.org/ar/news/n182/
+https://govtec.org/ar/news/n180/
+https://govtec.org/ar/news/n178/
+https://govtec.org/ar/news/n179/
 https://govtec.org/ar/news/n172/
 https://govtec.org/ar/news/n173/
 https://govtec.org/ar/news/n174/

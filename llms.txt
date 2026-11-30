@@ -2,7 +2,7 @@
 
 > Global news and intelligence on e-governance, digital public infrastructure (digital ID, digital payments, data exchange, civil registration), AI governance, cybersecurity and the digitalisation of sectors (fintech and payments, health, education, agriculture, social protection, telecom, trade, energy). Every item is written from original sources (governments, central banks, regulators, UN agencies, the World Bank, expert bodies and major media) and links to them. Free for everyone; content in English, with French, Spanish and Arabic versions of recent news.
 
-Updated 29 Nov 2026. 177 news items, 6 in-depth analyses, 31 full country profiles and pages for all 193 UN member states, 75 upcoming events and 92 open grants, fellowships and jobs.
+Updated 30 Nov 2026. 182 news items, 6 in-depth analyses, 32 full country profiles and pages for all 193 UN member states, 76 upcoming events and 92 open grants, fellowships and jobs.
 
 ## Main sections
 - [News](https://govtec.org/news/): daily news, newest first
@@ -27,6 +27,11 @@ Updated 29 Nov 2026. 177 news items, 6 in-depth analyses, 31 full country profil
 - [A health card for 200 million people: what Bangladesh can learn from India, the UK and Singapore](https://govtec.org/analysis/a2/) (2 Nov 2026): Bangladesh has promised every citizen an e-health card by 2028, linked to a national health database, and has doubled its health budget. Other countries show that the card is the easy part. Linking records, getting…
 
 ## Latest news
+- [Greece plans to launch its GReID national electronic identity in the GOV.GR Wallet in early 2027, usable across EU borders](https://govtec.org/news/n181/) (27 Nov 2026)
+- [Taiwan hands over St Kitts and Nevis’s digital identity system; chip-based ID cards come next](https://govtec.org/news/n182/) (25–27 Nov 2026)
+- [ASEAN+3 sets up a working group to link payment systems across borders and align rules on digital assets](https://govtec.org/news/n180/) (26 Nov 2026)
+- [UN E-Government Survey 2026 ranks South Korea first and finds 151 of 194 countries now at high or very high levels](https://govtec.org/news/n178/) (20–24 Nov 2026)
+- [Bangladesh climbs three places to 97th in the UN e-government index, its first double-digit rank](https://govtec.org/news/n179/) (20–21 Nov 2026)
 - [China issues rules for a national blockchain-based digital identity system, taking effect on 1 March 2027](https://govtec.org/news/n172/) (27 Nov 2026)
 - [Australia’s Senate passes a digital duty of care law, with fines of up to 5% of global revenue for platforms](https://govtec.org/news/n173/) (27 Nov 2026)
 - [Florida will require ID.me face and ID checks for people applying for food aid, cash assistance and Medicaid](https://govtec.org/news/n174/) (25–27 Nov 2026)
@@ -47,8 +52,3 @@ Updated 29 Nov 2026. 177 news items, 6 in-depth analyses, 31 full country profil
 - [India launches SAMAVESH, one login for 33 social justice portals, and a new e-Anudaan system for NGO grants](https://govtec.org/news/n158/) (24 Nov 2026)
 - [Czechia picks a Wultra-led consortium to build and run its EU digital identity wallet, Valetka, now due by the end of 2027](https://govtec.org/news/n159/) (24 Nov 2026)
 - [Ethiopia and the World Bank agree to review, and possibly restructure, the Eastern Africa Regional Digital Integration Project](https://govtec.org/news/n161/) (24 Nov 2026)
-- [Swiss National Bank and eight financial firms start exploring a shared ‘Swiss Financial Ledger’ for tokenised money and securities](https://govtec.org/news/n152/) (24 Nov 2026)
-- [Bangladesh briefs diplomats and donors on its draft cyber law amendment and gives them one week to send written recommendations](https://govtec.org/news/n153/) (24 Nov 2026)
-- [Kenya’s bank-owned Pesalink network adds till, Paybill and QR payments for shops, taking on M-PESA’s merchant business](https://govtec.org/news/n154/) (24 Nov 2026)
-- [Hong Kong cuts Gleneagles Hospital off its eHealth record-sharing system after hackers reached patient data through the hospital's app](https://govtec.org/news/n155/) (24 Nov 2026)
-- [Chile delays its new personal data protection law to 15 October 2027 and enlarges the board of the future data protection agency](https://govtec.org/news/n156/) (23 Nov 2026)
