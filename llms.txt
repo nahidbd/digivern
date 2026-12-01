@@ -2,7 +2,7 @@
 
 > Global news and intelligence on e-governance, digital public infrastructure (digital ID, digital payments, data exchange, civil registration), AI governance, cybersecurity and the digitalisation of sectors (fintech and payments, health, education, agriculture, social protection, telecom, trade, energy). Every item is written from original sources (governments, central banks, regulators, UN agencies, the World Bank, expert bodies and major media) and links to them. Free for everyone; content in English, with French, Spanish and Arabic versions of recent news.
 
-Updated 30 Nov 2026. 182 news items, 6 in-depth analyses, 32 full country profiles and pages for all 193 UN member states, 76 upcoming events and 92 open grants, fellowships and jobs.
+Updated 1 Dec 2026. 186 news items, 6 in-depth analyses, 33 full country profiles and pages for all 193 UN member states, 78 upcoming events and 85 open grants, fellowships and jobs.
 
 ## Main sections
 - [News](https://govtec.org/news/): daily news, newest first
@@ -27,6 +27,10 @@ Updated 30 Nov 2026. 182 news items, 6 in-depth analyses, 32 full country profil
 - [A health card for 200 million people: what Bangladesh can learn from India, the UK and Singapore](https://govtec.org/analysis/a2/) (2 Nov 2026): Bangladesh has promised every citizen an e-health card by 2028, linked to a national health database, and has doubled its health budget. Other countries show that the card is the easy part. Linking records, getting…
 
 ## Latest news
+- [China–ASEAN free trade area upgrade takes effect, adding rules on single windows, e-invoicing, e-payments and AI cooperation](https://govtec.org/news/n186/) (1 Dec 2026)
+- [Bank of Ghana temporarily cuts mobile money and bank transaction limits after cyberattacks on financial firms](https://govtec.org/news/n185/) (29–30 Nov 2026)
+- [UK confirms a deliberate cyberattack on its benefits and pensions department, and the prime minister says AI tools were likely used](https://govtec.org/news/n184/) (28–30 Nov 2026)
+- [Brazil’s central bank plans a real-time fraud score for every Pix payment and rules against threatening messages in 2027](https://govtec.org/news/n183/) (26–30 Nov 2026)
 - [Greece plans to launch its GReID national electronic identity in the GOV.GR Wallet in early 2027, usable across EU borders](https://govtec.org/news/n181/) (27 Nov 2026)
 - [Taiwan hands over St Kitts and Nevis’s digital identity system; chip-based ID cards come next](https://govtec.org/news/n182/) (25–27 Nov 2026)
 - [ASEAN+3 sets up a working group to link payment systems across borders and align rules on digital assets](https://govtec.org/news/n180/) (26 Nov 2026)
@@ -48,7 +52,3 @@ Updated 30 Nov 2026. 182 news items, 6 in-depth analyses, 32 full country profil
 - [Malaysia launches ‘AI TEMU AI’, a national AI education initiative with AI literacy guidelines for schools](https://govtec.org/news/n167/) (25 Nov 2026)
 - [Singapore merges its public hospital apps into one national HealthHub app, with single-payment bills and live polyclinic slots](https://govtec.org/news/n157/) (25 Nov 2026)
 - [Peru launches a free digital national ID card in its Perú Pass wallet, built on the open-source Inji platform](https://govtec.org/news/n160/) (18–25 Nov 2026)
-- [Italy opens its IT-Wallet to all, with a mobile driving licence and ID documents that have legal force](https://govtec.org/news/n168/) (23–24 Nov 2026)
-- [India launches SAMAVESH, one login for 33 social justice portals, and a new e-Anudaan system for NGO grants](https://govtec.org/news/n158/) (24 Nov 2026)
-- [Czechia picks a Wultra-led consortium to build and run its EU digital identity wallet, Valetka, now due by the end of 2027](https://govtec.org/news/n159/) (24 Nov 2026)
-- [Ethiopia and the World Bank agree to review, and possibly restructure, the Eastern Africa Regional Digital Integration Project](https://govtec.org/news/n161/) (24 Nov 2026)
