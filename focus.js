@@ -1426,7 +1426,7 @@ const MONTHS = [
 ];
 /* NEXT: the editor's choice for the coming month, e.g. {key:'2026-12', label:'December 2026', country:'zambia', sector:'Health'}.
    On the first day of that month the daily update builds the new month at the top of MONTHS from this choice, then sets NEXT back to null.
-   If NEXT is null when a month starts, the current focus continues until the editor chooses. */
+   If NEXT is null when a month starts, the daily update chooses the country and sector itself and builds the new month the same day. */
 const NEXT = null;
 window.DV_FOCUS = {MONTHS, NEXT};
 })();
