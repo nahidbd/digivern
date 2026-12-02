@@ -621,7 +621,7 @@ for (const sec of D.SECTORS) {
   const title = `${sec}: digitalisation news, analysis and opportunities`;
   write(`sectors/${sl}/index.html`, page({
     url: `/sectors/${sl}/`, title, type: 'website', desc: `GovTec on digitalisation in ${sec.toLowerCase()}: ${news.length} news items, ${ans.length} analyses, ${evs.length} upcoming events and ${fus.length} open opportunities worldwide, linked to sources.`,
-    crumbs: [['Sectors', '/news/'], [sec, `/sectors/${sl}/`]], app: '/#news', modified: news[0] ? isoDate(news[0].date) : null,
+    crumbs: [['Sectors', '/sectors/'], [sec, `/sectors/${sl}/`]], app: '/#news', modified: news[0] ? isoDate(news[0].date) : null,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, publisher: ORG, ...FREE }],
     body: `<h1>${esc(sec)}</h1><p class="sp-lead">News, analysis, events and opportunities on digitalisation in ${esc(sec.toLowerCase())}, worldwide.</p>
 ${ans.length ? `<h2>Analysis</h2><ul class="sp-list">${ans.map(a => anList[AN.indexOf(a)]).join('')}</ul>` : ''}
@@ -632,6 +632,22 @@ ${fus.length ? `<h2>Open grants and jobs</h2><ul class="sp-list">${fus.map(fuLin
   sitemap.push([`/sectors/${sl}/`, news[0] ? isoDate(news[0].date) : todayIso]);
 }
 
+/* sectors hub: current sectors and the full sector map */
+{
+  const G = D.SECTOR_GROUPS || [], DESC = D.SECTOR_DESC || {};
+  const cnt = x => x.sector ? newsList.filter(n => n.sector === x.sector).length : x.theme ? newsList.filter(n => n.theme === x.theme).length : newsList.filter(n => n.sub === x.id).length;
+  const subLi = x => `<li><b>${esc(x.name)}</b>${!x.sector && !x.theme ? ' <small>(new)</small>' : ''}: ${esc(x.desc)}${x.sector ? ` <a href="/sectors/${slug(x.sector)}/">${esc(x.sector)}</a>` : x.theme ? ` <a href="/topics/${x.theme}/">${esc(T[x.theme])}</a>` : ''}<br><small>${cnt(x)} news items</small></li>`;
+  write('sectors/index.html', page({
+    url: '/sectors/', title: 'Sectors: digitalisation news by sector, from fintech and health to agriculture and energy', type: 'website',
+    desc: `GovTec follows digitalisation in ${D.SECTORS.length} sectors and a sector map of ${G.reduce((a, g) => a + g.subs.length, 0)} sub-sectors in six groups, from the public side: policy, regulation, public systems and digital public infrastructure.`,
+    crumbs: [['Sectors', '/sectors/']], app: '/#sectors',
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Sectors', publisher: ORG, ...FREE }],
+    body: `<h1>Sectors</h1><p class="sp-lead">GovTec follows digitalisation across sectors from the public side: the policies, regulation, public systems and digital public infrastructure behind them.</p>
+<h2>Sectors we cover now</h2><ul class="sp-list">${D.SECTORS.map(x => `<li><a href="/sectors/${slug(x)}/">${esc(x)}</a>: ${esc(DESC[x] || '')}<br><small>${newsList.filter(n => n.sector === x).length} news items</small></li>`).join('')}</ul>
+<h2>Sector map</h2>${G.map(g => `<h3>${esc(g.name)}</h3><ul class="sp-list">${g.subs.map(subLi).join('')}</ul>`).join('\n')}`
+  }));
+  sitemap.push(['/sectors/', todayIso]);
+}
 /* ---------- policy & law tracker, glossary ---------- */
 write('policy-tracker/index.html', page({
   url: '/policy-tracker/', title: 'Policy & Law Tracker: AI, data protection, cybersecurity and DPI laws worldwide', type: 'website',

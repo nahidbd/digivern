@@ -1,11 +1,11 @@
 (function(){
 const $ = s => document.querySelector(s);
-const {EGDI_SOURCE, UPDATED, THEMES, T, SECTORS, REGIONS, NEWS, TRUST, REPORTS, PROFILES, COUNTRIES, LAWS, LAWCATS, GLOSSARY, SOURCES, SAMPLE_QS, ANSWERS, NEWSORDER, BRIEF} = window.DV;
+const {EGDI_SOURCE, UPDATED, THEMES, T, SECTORS, SECTOR_DESC, SECTOR_GROUPS, REGIONS, NEWS, TRUST, REPORTS, PROFILES, COUNTRIES, LAWS, LAWCATS, GLOSSARY, SOURCES, SAMPLE_QS, ANSWERS, NEWSORDER, BRIEF} = window.DV;
 const WRITEUPS = window.DV.WRITEUPS || [];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- state ---------- */
-const st = {theme:'all', newsTheme:'all', sector:'all', region:'all', official:false, confirmed:false, q:'', lawCat:'all', lawQ:'', cRegion:'all', cQ:'', cSort:'name', cOnly:false, tTheme:'all', glossQ:'', askI:0, askFree:''};
+const st = {theme:'all', newsTheme:'all', sector:'all', sub:'all', region:'all', official:false, confirmed:false, q:'', lawCat:'all', lawQ:'', cRegion:'all', cQ:'', cSort:'name', cOnly:false, tTheme:'all', glossQ:'', askI:0, askFree:''};
 try { const saved = JSON.parse(localStorage.getItem('digivern-filters')||'{}'); Object.assign(st, saved); } catch(e) {}
 function persist(){ try{ localStorage.setItem('digivern-filters', JSON.stringify({region:st.region, official:st.official, confirmed:st.confirmed})); }catch(e){} }
 
@@ -109,6 +109,7 @@ V.home = () => {
     <div class="themes-row" role="navigation" aria-label="Browse by sector">
       <span class="eyebrow" style="margin-right:6px">Browse by sector</span>
       ${SECTORS.filter(x => NEWS.some(n => n.sector === x)).map(x => `<a class="chip" href="#news" data-act="gosector" data-v="${esc(x)}" style="text-decoration:none">${esc(x)}<span class="muted" style="margin-left:7px;font-weight:400">${NEWS.filter(n => n.sector === x).length}</span></a>`).join('')}
+      <a href="#sectors" style="font-weight:700;margin-left:6px">All sectors →</a>
     </div>
   </div>
 
@@ -153,7 +154,7 @@ function heroStrip(){
   </div></section>`;
 }
 V.news = () => {
-  let items = SORTED.filter(n => (st.newsTheme==='all'||n.theme===st.newsTheme) && (st.sector==='all'||n.sector===st.sector) && (st.region==='all'||n.region===st.region) && (!st.official||n.trust==='official') && (!st.confirmed||n.sources>=2));
+  let items = SORTED.filter(n => (st.newsTheme==='all'||n.theme===st.newsTheme) && (st.sector==='all'||n.sector===st.sector) && (st.sub==='all'||n.sub===st.sub) && (st.region==='all'||n.region===st.region) && (!st.official||n.trust==='official') && (!st.confirmed||n.sources>=2));
   if (st.q) { const q = st.q.toLowerCase(); items = items.filter(n => (n.title+' '+n.summary+' '+T[n.theme].label+' '+n.region+' '+n.sector).toLowerCase().includes(q)); }
   return pagehead('News Desk','News Desk','Curated global news across eight themes and every sector, from fintech and health to education and agriculture. Each item has an original summary, a note on why it matters and a direct link to its source.',
     `<button class="btn btn-line" data-act="follow">Follow these filters</button>`) + `
@@ -170,6 +171,7 @@ V.news = () => {
       <div class="field"><label for="na">Audience</label><select id="na"><option>Everyone</option><option>Government</option><option>Development partner</option><option>Civil society</option><option>Private sector</option><option>Research</option></select></div>
     </aside>
     <div class="main">
+      ${st.sub!=='all' && SUBS[st.sub] ? `<div class="row" style="gap:8px;margin-bottom:10px"><span class="muted">Sub-sector:</span><button class="chip" aria-pressed="true" data-act="gosub" data-v="all">${esc(SUBS[st.sub].name)} ✕</button></div>` : ''}
       <div class="row" style="justify-content:space-between;margin-bottom:6px"><p class="muted"><b style="color:var(--ink)">${items.length}</b> items · updated ${UPDATED}</p><button class="btn btn-line" data-act="reset" style="min-height:38px">Clear filters</button></div>
       <div class="card" style="padding:4px 22px">${items.length ? items.map(newsRow).join('') : `<p style="padding:24px 0" class="muted">No items match these filters. Turn off a trust filter or choose another region.</p>`}</div>
     </div>
@@ -1015,6 +1017,38 @@ function focusSector(m){
   </div></section>`;
 }
 
+
+/* ---------- sectors ---------- */
+const SUBS = Object.fromEntries((SECTOR_GROUPS||[]).flatMap(g => g.subs.map(x => [x.id, x])));
+function subCount(x){ return x.sector ? NEWS.filter(n => n.sector === x.sector).length : x.theme ? NEWS.filter(n => n.theme === x.theme).length : NEWS.filter(n => n.sub === x.id).length; }
+function subRow(x){
+  const c = subCount(x), isNew = !x.sector && !x.theme;
+  const via = x.sector ? 'Sector: ' + x.sector : x.theme ? 'Theme: ' + T[x.theme].label : '';
+  const act = x.sector ? `data-act="gosector" data-v="${esc(x.sector)}"` : x.theme ? `data-act="gotheme" data-v="${x.theme}"` : `data-act="gosub" data-v="${x.id}"`;
+  const inner = `<div class="row" style="justify-content:space-between;gap:8px;align-items:center"><b>${esc(x.name)}</b>${isNew ? '<span class="badge b-new">New</span>' : '<span class="badge b-official">Covered</span>'}</div>
+    <span class="muted">${esc(x.desc)}</span>
+    <span class="sx-meta">${via ? esc(via) + ' · ' : ''}${c ? `<b>${c}</b> news item${c===1?'':'s'}` : 'Coverage starts December 2026'}</span>`;
+  return c ? `<a class="sx-sub${isNew?' is-new':''}" href="#news" ${act}>${inner}</a>` : `<div class="sx-sub is-new">${inner}</div>`;
+}
+V.sectors = () => {
+  const all = (SECTOR_GROUPS||[]).flatMap(g => g.subs), nNew = all.filter(x => !x.sector && !x.theme).length;
+  const counts = SECTORS.map(x => [x, NEWS.filter(n => n.sector === x).length]).sort((a,b) => b[1]-a[1]);
+  return pagehead('Sectors','Sectors','GovTec follows digitalisation across sectors, from the public side: the policies, regulation, public systems and digital public infrastructure behind them. Every news item is tagged with a sector, so you can follow one sector across all themes and regions.') + `
+  <section class="band"><div class="wrap">
+    <div class="head-row"><div class="stack" style="gap:6px"><h2>Sectors we cover now</h2><p class="muted">${SECTORS.length} sectors · ${NEWS.length} news items · updated ${UPDATED}</p></div></div>
+    <div class="grid g3">${counts.map(([x,c]) => `<a class="card sx-card" href="#news" data-act="gosector" data-v="${esc(x)}">
+      <div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><h3>${esc(x)}</h3><span class="sx-num">${c}</span></div>
+      <p class="muted">${esc(SECTOR_DESC[x]||'')}</p><span class="sx-meta">${c} news item${c===1?'':'s'} · read the news →</span></a>`).join('')}</div>
+  </div></section>
+  <section class="band band-alt"><div class="wrap">
+    <div class="head-row"><div class="stack" style="gap:6px"><h2>Sector map</h2><p class="muted">Six groups and ${all.length} sub-sectors. <span class="badge b-official">Covered</span> sub-sectors are already followed through a sector or theme above. <span class="badge b-new">New</span> sub-sectors were added in December 2026; their news appears here as it is published.</p></div></div>
+    <div class="stack" style="gap:28px">${SECTOR_GROUPS.map((g,i) => { const nn = g.subs.filter(x => !x.sector && !x.theme).length; return `<div class="sx-group">
+      <div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><h3 class="sx-gh"><span class="sx-gi">${i+1}</span>${esc(g.name)}</h3><span class="mono muted">${g.subs.length - nn} COVERED · ${nn} NEW</span></div>
+      <div class="sx-grid">${g.subs.map(subRow).join('')}</div></div>`; }).join('')}</div>
+    <div class="how" style="margin-top:28px"><span class="eyebrow">How sectors are covered</span><p>GovTec is about digital government, so each sector is covered from the public side. For PropTech that means digital land and property records; for HRTech, government payroll and civil-service systems; for MarTech, the rules on digital advertising and personal data. ${nNew} sub-sectors are new and are tagged on news items as they are published.</p></div>
+  </div></section>`;
+};
+
 /* ---------- shareable addresses ---------- */
 // News, analysis and country pages also exist as plain pages (built by tools/build-seo.mjs) that search engines
 // and link previews can read, so links that people copy or share point there.
@@ -1025,6 +1059,7 @@ function shareUrl(){
   if ((m = h.match(/^(?:analysis|report)-(a\d+)$/))) return o + '/analysis/' + m[1] + '/';
   if ((m = h.match(/^country-([a-z-]+)$/)) && (PROFILES[m[1]] || NEWS.some(n => n.country === m[1]))) return o + '/countries/' + m[1] + '/';
   if (h === 'events') return o + '/events/';
+  if (h === 'sectors') return o + '/sectors/';
   if (h === 'funding') return o + '/funding/';
   if (h === 'tracker') return o + '/policy-tracker/';
   if (h === 'focus' || h.startsWith('focus-')) return o + '/focus/';
@@ -1041,7 +1076,7 @@ function pageTitle(name, param){
 }
 
 /* ---------- router ---------- */
-const NAVMAP = {home:'',news:'news',story:'news',reports:'reports',report:'reports',analysis:'reports',countries:'countries',country:'countries',tracker:'tracker',ask:'ask',consulting:'consulting',learn:'learn',voices:'voices',writeup:'voices',contribute:'voices',focus:'focus',events:'events',funding:'funding'};
+const NAVMAP = {home:'',news:'news',story:'news',reports:'reports',report:'reports',analysis:'reports',countries:'countries',country:'countries',sectors:'sectors',tracker:'tracker',ask:'ask',consulting:'consulting',learn:'learn',voices:'voices',writeup:'voices',contribute:'voices',focus:'focus',events:'events',funding:'funding'};
 function render(){
   const h = (location.hash || '#home').slice(1);
   let name = h, param = '';
@@ -1070,7 +1105,7 @@ document.addEventListener('click', e => {
   if (a === 'theme') { st.theme = v; render(); }
   else if (a === 'official') { st.official = !st.official; persist(); render(); }
   else if (a === 'confirmed') { st.confirmed = !st.confirmed; persist(); render(); }
-  else if (a === 'reset') { Object.assign(st,{newsTheme:'all',sector:'all',region:'all',official:false,confirmed:false,q:''}); persist(); render(); }
+  else if (a === 'reset') { Object.assign(st,{newsTheme:'all',sector:'all',sub:'all',region:'all',official:false,confirmed:false,q:''}); persist(); render(); }
   else if (a === 'lawcat') { st.lawCat = v; render(); }
   else if (a === 'cregion') { st.cRegion = v; render(); }
   else if (a === 'conly') { st.cOnly = !st.cOnly; render(); }
@@ -1080,8 +1115,9 @@ document.addEventListener('click', e => {
   else if (a === 'evregion') { st.evRegion = v; render(); }
   else if (a === 'evtype') { st.evType = v; render(); }
   else if (a === 'fkind') { st.fKind = v; render(); }
-  else if (a === 'gotheme') { st.newsTheme = v; st.sector = 'all'; }
-  else if (a === 'gosector') { st.sector = v; st.newsTheme = 'all'; }
+  else if (a === 'gotheme') { st.newsTheme = v; st.sector = 'all'; st.sub = 'all'; }
+  else if (a === 'gosector') { st.sector = v; st.newsTheme = 'all'; st.sub = 'all'; }
+  else if (a === 'gosub') { st.sub = v; st.sector = 'all'; st.newsTheme = 'all'; if (location.hash === '#news') render(); }
   else if (a === 'follow') toast('Following opens with reader accounts after the pilot.');
   else if (a === 'alerts') toast('Alerts open later in the beta. Subscribe to be told when they start.');
   else if (a === 'save') toast('Saving opens with reader accounts after the pilot.');

@@ -17,6 +17,68 @@ const T = Object.fromEntries(THEMES.map(t => [t.id, t]));
 /* Sectors tag every news item (field `sector`) so readers can follow fintech, health, education and other sectors across all themes. */
 const SECTORS = ['Government','Fintech & payments','Health','Education','Agriculture','Social protection','Telecom','Trade & business','Energy & climate'];
 const REGIONS = ['Africa','Americas','Asia-Pacific','Europe','Middle East','Global'];
+/* What each sector covers (shown on the Sectors page). */
+const SECTOR_DESC = {
+  'Government':'Ministries, local government and public services.',
+  'Fintech & payments':'Central banks, instant and QR payments, mobile money, open banking, digital lending and CBDCs.',
+  'Health':'E-health, health records and telemedicine.',
+  'Agriculture':'Agritech, farmer registries, digital advisory and market services.',
+  'Education':'Ed-tech, digital learning and school systems.',
+  'Telecom':'Connectivity, spectrum and telecom regulation.',
+  'Trade & business':'Digital trade, business registries and e-commerce.',
+  'Social protection':'Digital cash transfers and beneficiary registries.',
+  'Energy & climate':'E-waste, data-centre energy use and climate tech.'
+};
+/* The full sector map on the Sectors page: six groups of sub-sectors.
+   A sub-sector with `sector` or `theme` is covered through that existing sector or theme (its count comes from there).
+   A sub-sector without them is new: news items about it carry its id in the optional news field `sub` (e.g. sub:'insurtech'),
+   and its count comes from those items. GovTec covers every sub-sector from the public side: policy, regulation,
+   public systems and the digital public infrastructure they use. */
+const SECTOR_GROUPS = [
+  {id:'fin', name:'Finance & business', subs:[
+    {id:'fintech', name:'FinTech', desc:'Digital payments, mobile money, digital lending, neobanks.', sector:'Fintech & payments'},
+    {id:'insurtech', name:'InsurTech', desc:'Digital insurance, claims automation, microinsurance.'},
+    {id:'regtech', name:'RegTech', desc:'Regulatory compliance, KYC/AML automation, reporting.'},
+    {id:'wealthtech', name:'WealthTech', desc:'Robo-advisors and investment platforms.'},
+    {id:'proptech', name:'PropTech', desc:'Real estate and property management, land and property records.'},
+    {id:'legaltech', name:'LegalTech', desc:'E-contracts, case management, legal research, e-courts.'},
+    {id:'hrtech', name:'HRTech', desc:'Recruitment, payroll, workforce management.'},
+    {id:'martech', name:'MarTech / AdTech', desc:'Marketing automation and digital advertising.'}]},
+  {id:'pub', name:'Public sector & development', subs:[
+    {id:'govtech', name:'GovTech', desc:'E-government services, digital public infrastructure, e-procurement.', sector:'Government'},
+    {id:'civictech', name:'CivicTech', desc:'Citizen engagement, open data, participatory budgeting.'},
+    {id:'idtech', name:'ID-Tech / Digital Identity', desc:'National ID, eKYC, CRVS.', theme:'dpi'},
+    {id:'humanitarian', name:'HumanitarianTech', desc:'Cash transfers, beneficiary registries, crisis mapping.', sector:'Social protection'},
+    {id:'peacetech', name:'PeaceTech', desc:'Early warning and conflict monitoring.'},
+    {id:'electiontech', name:'ElectionTech', desc:'Voter registration and results management.'}]},
+  {id:'soc', name:'Social sectors', subs:[
+    {id:'healthtech', name:'HealthTech', desc:'Telemedicine, EHRs, health information systems.', sector:'Health'},
+    {id:'medtech', name:'MedTech', desc:'Medical devices and diagnostics.'},
+    {id:'edtech', name:'EdTech', desc:'E-learning and education management systems.', sector:'Education'},
+    {id:'femtech', name:'FemTech', desc:'Women’s health and wellbeing.'},
+    {id:'agetech', name:'AgeTech', desc:'Elderly care and assisted living.'}]},
+  {id:'env', name:'Primary industries & environment', subs:[
+    {id:'agritech', name:'AgriTech / AgTech', desc:'Precision farming, market linkage, agri-advisory.', sector:'Agriculture'},
+    {id:'foodtech', name:'FoodTech', desc:'Food processing, delivery, alternative proteins.'},
+    {id:'aquatech', name:'AquaTech', desc:'Fisheries and aquaculture.'},
+    {id:'climatetech', name:'CleanTech / ClimateTech', desc:'Renewables, carbon tracking, adaptation, e-waste.', sector:'Energy & climate'},
+    {id:'energytech', name:'EnergyTech', desc:'Smart grids and off-grid solar.'},
+    {id:'watertech', name:'WaterTech', desc:'Water supply, quality monitoring, WASH.'}]},
+  {id:'inf', name:'Infrastructure & industry', subs:[
+    {id:'logtech', name:'LogTech / Supply Chain Tech', desc:'Logistics, tracking, warehousing.'},
+    {id:'mobility', name:'MobilityTech', desc:'Ride-hailing, EVs, transport systems.'},
+    {id:'contech', name:'ConTech', desc:'Construction technology.'},
+    {id:'industry40', name:'Industry 4.0 / ManuTech', desc:'Smart manufacturing, IoT, automation.'},
+    {id:'tradetech', name:'TradeTech', desc:'Trade facilitation, single windows, e-customs.', sector:'Trade & business'},
+    {id:'spacetech', name:'SpaceTech', desc:'Satellites and earth observation.'},
+    {id:'telecom', name:'Telecom & connectivity', desc:'Connectivity, spectrum, telecom regulation.', sector:'Telecom'}]},
+  {id:'x', name:'Cross-cutting enablers', subs:[
+    {id:'ai', name:'AI / DeepTech', desc:'AI, quantum, robotics.', theme:'ai'},
+    {id:'cyber', name:'CyberTech / SecTech', desc:'Cybersecurity.', theme:'cyb'},
+    {id:'datatech', name:'DataTech', desc:'Data platforms and analytics.'},
+    {id:'blockchain', name:'BlockchainTech / Web3', desc:'Distributed ledgers.'},
+    {id:'disastertech', name:'DisasterTech', desc:'Early warning, DRR, emergency MIS.'}]}
+];
 
 const BU = 'Biometric Update';
 const NEWS = [
@@ -802,5 +864,5 @@ const BRIEF = {top:['n178','n172','n168','n173','n174'], also:['n180','n152','n1
 /* Voices: approved contributor writeups, newest first. Only added when the Editor-in-Chief approves a submission.
    Shape: {id:'w1', title, theme, date:'D Mon YYYY', summary, body:[paragraphs; '## ' starts a subheading], author:{name, role, org, country, bio, link, photo}} */
 const WRITEUPS = [];
-window.DV = {EGDI_SOURCE, WRITEUPS, BRIEF, UPDATED, THEMES, T, SECTORS, REGIONS, NEWS, TRUST, REPORTS, PROFILES, COUNTRIES, LAWS, LAWCATS, GLOSSARY, SOURCES, SAMPLE_QS, ANSWERS, NEWSORDER};
+window.DV = {EGDI_SOURCE, WRITEUPS, BRIEF, UPDATED, THEMES, T, SECTORS, SECTOR_DESC, SECTOR_GROUPS, REGIONS, NEWS, TRUST, REPORTS, PROFILES, COUNTRIES, LAWS, LAWCATS, GLOSSARY, SOURCES, SAMPLE_QS, ANSWERS, NEWSORDER};
 })();
