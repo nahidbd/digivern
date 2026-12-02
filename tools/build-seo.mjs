@@ -643,8 +643,8 @@ ${fus.length ? `<h2>Open grants and jobs</h2><ul class="sp-list">${fus.map(fuLin
     crumbs: [['Sectors', '/sectors/']], app: '/#sectors',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Sectors', publisher: ORG, ...FREE }],
     body: `<h1>Sectors</h1><p class="sp-lead">GovTec follows digitalisation across sectors from the public side: the policies, regulation, public systems and digital public infrastructure behind them.</p>
-<h2>Sectors we cover now</h2><ul class="sp-list">${D.SECTORS.map(x => `<li><a href="/sectors/${slug(x)}/">${esc(x)}</a>: ${esc(DESC[x] || '')}<br><small>${newsList.filter(n => n.sector === x).length} news items</small></li>`).join('')}</ul>
-<h2>Sector map</h2>${G.map(g => `<h3>${esc(g.name)}</h3><ul class="sp-list">${g.subs.map(subLi).join('')}</ul>`).join('\n')}`
+<h2>Sectors we cover now</h2><ul class="sp-list">${D.SECTORS.slice().sort((a, b) => a.localeCompare(b)).map(x => `<li><a href="/sectors/${slug(x)}/">${esc(x)}</a>: ${esc(DESC[x] || '')}<br><small>${newsList.filter(n => n.sector === x).length} news items</small></li>`).join('')}</ul>
+<h2>Sector map</h2>${G.slice().sort((a, b) => a.name.localeCompare(b.name)).map(g => `<h3>${esc(g.name)}</h3><ul class="sp-list">${g.subs.slice().sort((a, b) => a.name.localeCompare(b.name)).map(subLi).join('')}</ul>`).join('\n')}`
   }));
   sitemap.push(['/sectors/', todayIso]);
 }

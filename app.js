@@ -1032,7 +1032,8 @@ function subRow(x){
 }
 V.sectors = () => {
   const all = (SECTOR_GROUPS||[]).flatMap(g => g.subs), nNew = all.filter(x => !x.sector && !x.theme).length;
-  const counts = SECTORS.map(x => [x, NEWS.filter(n => n.sector === x).length]).sort((a,b) => b[1]-a[1]);
+  const counts = SECTORS.map(x => [x, NEWS.filter(n => n.sector === x).length]).sort((a,b) => a[0].localeCompare(b[0]));
+  const byName = (a,b) => a.name.localeCompare(b.name);
   return pagehead('Sectors','Sectors','GovTec follows digitalisation across sectors, from the public side: the policies, regulation, public systems and digital public infrastructure behind them. Every news item is tagged with a sector, so you can follow one sector across all themes and regions.') + `
   <section class="band"><div class="wrap">
     <div class="head-row"><div class="stack" style="gap:6px"><h2>Sectors we cover now</h2><p class="muted">${SECTORS.length} sectors · ${NEWS.length} news items · updated ${UPDATED}</p></div></div>
@@ -1042,9 +1043,9 @@ V.sectors = () => {
   </div></section>
   <section class="band band-alt"><div class="wrap">
     <div class="head-row"><div class="stack" style="gap:6px"><h2>Sector map</h2><p class="muted">Six groups and ${all.length} sub-sectors. <span class="badge b-official">Covered</span> sub-sectors are already followed through a sector or theme above. <span class="badge b-new">New</span> sub-sectors were added in December 2026; their news appears here as it is published.</p></div></div>
-    <div class="stack" style="gap:28px">${SECTOR_GROUPS.map((g,i) => { const nn = g.subs.filter(x => !x.sector && !x.theme).length; return `<div class="sx-group">
+    <div class="stack" style="gap:28px">${SECTOR_GROUPS.slice().sort(byName).map((g,i) => { const nn = g.subs.filter(x => !x.sector && !x.theme).length; return `<div class="sx-group">
       <div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><h3 class="sx-gh"><span class="sx-gi">${i+1}</span>${esc(g.name)}</h3><span class="mono muted">${g.subs.length - nn} COVERED · ${nn} NEW</span></div>
-      <div class="sx-grid">${g.subs.map(subRow).join('')}</div></div>`; }).join('')}</div>
+      <div class="sx-grid">${g.subs.slice().sort(byName).map(subRow).join('')}</div></div>`; }).join('')}</div>
     <div class="how" style="margin-top:28px"><span class="eyebrow">How sectors are covered</span><p>GovTec is about digital government, so each sector is covered from the public side. For PropTech that means digital land and property records; for HRTech, government payroll and civil-service systems; for MarTech, the rules on digital advertising and personal data. ${nNew} sub-sectors are new and are tagged on news items as they are published.</p></div>
   </div></section>`;
 };
