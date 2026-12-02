@@ -2,7 +2,7 @@
 
 > Global news and intelligence on e-governance, digital public infrastructure (digital ID, digital payments, data exchange, civil registration), AI governance, cybersecurity and the digitalisation of sectors (fintech and payments, health, education, agriculture, social protection, telecom, trade, energy). Every item is written from original sources (governments, central banks, regulators, UN agencies, the World Bank, expert bodies and major media) and links to them. Free for everyone; content in English, with French, Spanish and Arabic versions of recent news.
 
-Updated 1 Dec 2026. 186 news items, 6 in-depth analyses, 33 full country profiles and pages for all 193 UN member states, 78 upcoming events and 85 open grants, fellowships and jobs.
+Updated 2 Dec 2026. 192 news items, 6 in-depth analyses, 34 full country profiles and pages for all 193 UN member states, 77 upcoming events and 84 open grants, fellowships and jobs.
 
 ## Main sections
 - [News](https://govtec.org/news/): daily news, newest first
@@ -27,6 +27,12 @@ Updated 1 Dec 2026. 186 news items, 6 in-depth analyses, 33 full country profile
 - [A health card for 200 million people: what Bangladesh can learn from India, the UK and Singapore](https://govtec.org/analysis/a2/) (2 Nov 2026): Bangladesh has promised every citizen an e-health card by 2028, linked to a national health database, and has doubled its health budget. Other countries show that the card is the easy part. Linking records, getting…
 
 ## Latest news
+- [Indonesia fast-tracks a law to make the national ID number the single key to at least 22 public services](https://govtec.org/news/n192/) (28 Nov–2 Dec 2026)
+- [India’s UPI handles 24.72 billion payments worth ₹31.13 lakh crore in November, a record 824 million a day](https://govtec.org/news/n191/) (1 Dec 2026)
+- [US cyber agency CISA warns that AI ‘agentic offensive frameworks’ have been used in numerous attacks on government agencies](https://govtec.org/news/n190/) (30 Nov–1 Dec 2026)
+- [Czechia takes its Citizen Portal and eDoklady digital ID app offline after a cyberattack, then restores them two days later](https://govtec.org/news/n189/) (29 Nov–1 Dec 2026)
+- [Hackers break into Kazakhstan’s BilimClass school e-diary days after an outage and change subject names in pupils’ planners](https://govtec.org/news/n188/) (27–30 Nov 2026)
+- [Hackers begin leaking Kenyan eCitizen records said to cover 32 million people, including fingerprints and health IDs](https://govtec.org/news/n187/) (15–30 Nov 2026)
 - [China–ASEAN free trade area upgrade takes effect, adding rules on single windows, e-invoicing, e-payments and AI cooperation](https://govtec.org/news/n186/) (1 Dec 2026)
 - [Bank of Ghana temporarily cuts mobile money and bank transaction limits after cyberattacks on financial firms](https://govtec.org/news/n185/) (29–30 Nov 2026)
 - [UK confirms a deliberate cyberattack on its benefits and pensions department, and the prime minister says AI tools were likely used](https://govtec.org/news/n184/) (28–30 Nov 2026)
@@ -46,9 +52,3 @@ Updated 1 Dec 2026. 186 news items, 6 in-depth analyses, 33 full country profile
 - [Somalia moves aviation licensing online with SOFIA, a platform aligned with East African safety oversight rules](https://govtec.org/news/n171/) (26–27 Nov 2026)
 - [Maharashtra launches 174 online services across three state portals and gives departments until 26 January to go digital](https://govtec.org/news/n170/) (26–27 Nov 2026)
 - [Maharashtra has given AgriStack digital farmer IDs to 1.44 crore farmers, the second-highest number of any Indian state](https://govtec.org/news/n166/) (26 Nov 2026)
-- [Kenya and the EU adopt a joint digital roadmap and agree to base digital ID cooperation on the EU’s interoperability framework](https://govtec.org/news/n163/) (23–26 Nov 2026)
-- [Ghana’s MTN MoMo adds monthly wallet caps of GH¢150,000 and GH¢300,000 after a Bank of Ghana review of limits](https://govtec.org/news/n165/) (24–26 Nov 2026)
-- [US financial intelligence unit FinCEN takes some systems offline after unauthorised access and extends filing deadlines](https://govtec.org/news/n164/) (24–25 Nov 2026)
-- [Malaysia launches ‘AI TEMU AI’, a national AI education initiative with AI literacy guidelines for schools](https://govtec.org/news/n167/) (25 Nov 2026)
-- [Singapore merges its public hospital apps into one national HealthHub app, with single-payment bills and live polyclinic slots](https://govtec.org/news/n157/) (25 Nov 2026)
-- [Peru launches a free digital national ID card in its Perú Pass wallet, built on the open-source Inji platform](https://govtec.org/news/n160/) (18–25 Nov 2026)
