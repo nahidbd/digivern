@@ -500,13 +500,23 @@ font font{background:none!important;box-shadow:none!important}
   <input name="consent_original" type="checkbox"><input name="consent_publish" type="checkbox">
 </form>
 
-<script src="data.js?v=20261202e"></script>
-<script src="images.js?v=20261202e"></script>
-<script src="analysis.js?v=20261202e"></script>
-<script src="events.js?v=20261202e"></script>
-<script src="focus.js?v=20261202e"></script>
-<script src="app.js?v=20261202e"></script>
-<script src="lang.js?v=20261202e"></script>
+<!-- Netlify Forms: static copies of the Consulting Desk and contact forms (drawn by app.js with the same field names). -->
+<form name="consulting" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="consulting"><input type="hidden" name="subject" value="GovTec Consulting Desk request (%{submissionId})">
+  <input name="bot-field"><input name="name" type="text"><input name="organisation" type="text"><input name="email" type="email">
+  <select name="deliverable"><option>x</option></select><input name="country" type="text"><select name="needed_by"><option>x</option></select><textarea name="brief"></textarea>
+</form>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="contact"><input type="hidden" name="subject" value="GovTec contact form (%{submissionId})">
+  <input name="bot-field"><select name="topic"><option>x</option></select><input name="email" type="email"><textarea name="message"></textarea>
+</form>
+<script src="data.js?v=20261202f"></script>
+<script src="images.js?v=20261202f"></script>
+<script src="analysis.js?v=20261202f"></script>
+<script src="events.js?v=20261202f"></script>
+<script src="focus.js?v=20261202f"></script>
+<script src="app.js?v=20261202f"></script>
+<script src="lang.js?v=20261202f"></script>
 
 </body>
 </html>

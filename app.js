@@ -496,22 +496,23 @@ V.consulting = () => pagehead('Consulting Desk','Consulting Desk','AI-drafted, e
   <section class="band"><div class="wrap layout-side">
     <div class="main stack" style="gap:20px">
       <div class="grid g3">${[['Concept notes','Programme or project concepts, with background, objectives and approach.'],['Terms of Reference','Scope, deliverables, qualifications and timelines for assignments.'],['Policy briefs','Short, evidence-based options for decision makers.'],['Readiness assessments','Scored DPI, AI or cyber readiness with recommendations.'],['Feasibility notes','Options analysis for a system, platform or reform.'],['Proposal sections','Context, methodology and risk sections for bids.']].map(s=>`<div class="card"><h3>${s[0]}</h3><p class="muted">${s[1]}</p></div>`).join('')}</div>
-      <form class="card js-consult" style="padding:26px;gap:16px" novalidate>
+      <form class="card js-consult" name="consulting" style="padding:26px;gap:16px" novalidate>
+        <input type="hidden" name="form-name" value="consulting"><input type="hidden" name="subject" value="GovTec Consulting Desk request (%{submissionId})"><p hidden><label>Leave empty <input name="bot-field"></label></p>
         <h2>Request a deliverable</h2>
         <div class="grid g2">
-          <div class="field"><label for="c-name">Your name</label><input id="c-name" type="text" required></div>
-          <div class="field"><label for="c-org">Organisation</label><input id="c-org" type="text" required></div>
-          <div class="field"><label for="c-email">Work email</label><input id="c-email" type="email" required></div>
-          <div class="field"><label for="c-type">Deliverable</label><select id="c-type"><option>Concept note</option><option>Terms of Reference</option><option>Policy brief</option><option>Readiness assessment</option><option>Feasibility note</option><option>Proposal section</option></select></div>
-          <div class="field"><label for="c-country">Country or region</label><input id="c-country" type="text"></div>
-          <div class="field"><label for="c-when">Needed by</label><select id="c-when"><option>Standard (10 working days)</option><option>Priority (5 working days)</option><option>Express (3 working days)</option></select></div>
+          <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" required></div>
+          <div class="field"><label for="c-org">Organisation</label><input id="c-org" name="organisation" type="text" required></div>
+          <div class="field"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" required></div>
+          <div class="field"><label for="c-type">Deliverable</label><select id="c-type" name="deliverable"><option>Concept note</option><option>Terms of Reference</option><option>Policy brief</option><option>Readiness assessment</option><option>Feasibility note</option><option>Proposal section</option></select></div>
+          <div class="field"><label for="c-country">Country or region</label><input id="c-country" name="country" type="text"></div>
+          <div class="field"><label for="c-when">Needed by</label><select id="c-when" name="needed_by"><option>Standard (10 working days)</option><option>Priority (5 working days)</option><option>Express (3 working days)</option></select></div>
         </div>
-        <div class="field"><label for="c-brief">Brief</label><textarea id="c-brief" required placeholder="What do you need, for whom, and what should it cover?"></textarea></div>
+        <div class="field"><label for="c-brief">Brief</label><textarea id="c-brief" name="brief" required placeholder="What do you need, for whom, and what should it cover?"></textarea></div>
         <p class="footnote">A senior expert reviews and signs off every deliverable. We share a fixed quote within two working days.</p>
         <p id="c-err" class="footnote" style="color:var(--warn)" hidden>Please fill in your name, organisation, a valid email and the brief.</p>
-        <button class="btn" type="submit" style="align-self:flex-start">Send request</button>
+        <button class="btn" id="c-send" type="submit" style="align-self:flex-start">Send request</button>
       </form>
-      <div id="c-done" class="card" hidden style="background:var(--accent-soft);border-color:transparent"><h3>Request noted</h3><p>Online requests open soon, so nothing was sent. Please use the address on the <a href="#contact">Contact</a> page for now.</p></div>
+      <div id="c-done" class="card" hidden style="background:var(--accent-soft);border-color:transparent"><h3>Request sent</h3><p>Thank you. We will reply to your email within two working days with the scope and a fixed quote.</p></div>
     </div>
     <aside class="stack">
       <div class="card"><span class="eyebrow">How it works</span><ol class="stack" style="margin:0;padding-left:18px;gap:8px"><li>You send a brief.</li><li>We confirm scope, reviewer and price.</li><li>We draft from the verified library and templates.</li><li>A senior expert reviews, edits and signs off.</li><li>You receive the deliverable with sources.</li></ol></div>
@@ -611,12 +612,15 @@ V.corrections = () => pagehead('Corrections log','Corrections log','Errors are f
 
 V.contact = () => pagehead('Contact','Contact the editors','Report a problem, propose a source, suggest an event or ask about partnerships.') + `
   <section class="band"><div class="wrap layout-side">
-    <form class="main card js-contact" style="padding:26px;gap:16px">
-      <div class="field"><label for="k-type">Topic</label><select id="k-type"><option>Report a problem or error</option><option>Propose a source</option><option>Suggest an event</option><option>Partnership or sponsorship</option><option>Something else</option></select></div>
-      <div class="field"><label for="k-email">Your email</label><input id="k-email" type="email" required></div>
-      <div class="field"><label for="k-msg">Message</label><textarea id="k-msg" required placeholder="Include a link to the item or source if relevant."></textarea></div>
-      <button class="btn" type="submit" style="align-self:flex-start">Send to the editors</button>
+    <div class="main stack" style="gap:16px"><form class="card js-contact" name="contact" style="padding:26px;gap:16px" novalidate>
+      <input type="hidden" name="form-name" value="contact"><input type="hidden" name="subject" value="GovTec contact form (%{submissionId})"><p hidden><label>Leave empty <input name="bot-field"></label></p>
+      <div class="field"><label for="k-type">Topic</label><select id="k-type" name="topic"><option>Report a problem or error</option><option>Propose a source</option><option>Suggest an event</option><option>Partnership or sponsorship</option><option>Something else</option></select></div>
+      <div class="field"><label for="k-email">Your email</label><input id="k-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="k-msg">Message</label><textarea id="k-msg" name="message" required placeholder="Include a link to the item or source if relevant."></textarea></div>
+      <p id="k-err" class="footnote" style="color:var(--warn)" hidden>Please give a valid email and a message.</p>
+      <button class="btn" id="k-send" type="submit" style="align-self:flex-start">Send to the editors</button>
     </form>
+    <div id="k-done" class="card" hidden style="background:var(--accent-soft);border-color:transparent"><h3>Message sent</h3><p>Thank you. The editors will reply to your email. Corrections are confirmed and logged within 24 hours.</p></div></div>
     <aside class="card"><h3>Editorial address</h3><p class="mono" style="user-select:all"><a href="mailto:hello@synapseconsulting.services">hello@synapseconsulting.services</a></p><p class="muted">Corrections are confirmed and logged within 24 hours.</p></aside>
   </div></section>`;
 
@@ -1139,6 +1143,16 @@ document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.input; if (!k) return;
   st[k] = e.target.value; rerenderKeepFocus(e.target.id);
 });
+/* Consulting and contact forms: stored by Netlify Forms on the original Netlify address (wherever the site is hosted),
+   which emails each submission to hello@synapseconsulting.services. */
+function netlifySend(f, btn, done, err, failMsg){
+  const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending\u2026';
+  const onNetlify = /netlify\.app$/.test(location.hostname);
+  const body = new URLSearchParams(new FormData(f));
+  fetch(onNetlify ? '/' : 'https://digivern.netlify.app/', { method: 'POST', body, ...(onNetlify ? {} : { mode: 'no-cors' }) })
+    .then(r => { if (r.type !== 'opaque' && !r.ok) throw new Error(r.status); f.hidden = true; done.hidden = false; done.scrollIntoView({block:'nearest'}); })
+    .catch(() => { err.textContent = failMsg; err.hidden = false; btn.disabled = false; btn.textContent = label; });
+}
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
   if (f.classList.contains('js-search')) { st.q = f.querySelector('input').value.trim(); if (location.hash === '#news') render(); else location.hash = 'news'; }
@@ -1146,7 +1160,8 @@ document.addEventListener('submit', e => {
   else if (f.classList.contains('js-ask')) { const v = $('#askin').value.trim(); if (!v) { $('#askin').focus(); return; } st.askFree = v; render(); }
   else if (f.classList.contains('js-consult')) {
     const ok = ['c-name','c-org','c-brief'].every(id => $('#'+id).value.trim()) && $('#c-email').value && $('#c-email').checkValidity();
-    $('#c-err').hidden = ok; if (!ok) return; f.hidden = true; $('#c-done').hidden = false; $('#c-done').scrollIntoView({block:'nearest'});
+    $('#c-err').hidden = ok; if (!ok) return;
+    netlifySend(f, $('#c-send'), $('#c-done'), $('#c-err'), 'We could not send your request. Please check your connection and try again, or email hello@synapseconsulting.services.');
   }
   else if (f.classList.contains('js-writeup')) {
     const err = $('#w-err'); err.hidden = true;
@@ -1161,7 +1176,11 @@ document.addEventListener('submit', e => {
       .then(r => { if (r.type !== 'opaque' && !r.ok) throw new Error(r.status); f.hidden = true; $('#w-done').hidden = false; $('#w-done').scrollIntoView({block:'nearest'}); })
       .catch(() => { err.textContent = 'We could not send your writeup. Please check your connection and try again.'; err.hidden = false; btn.disabled = false; btn.textContent = 'Submit for review'; });
   }
-  else if (f.classList.contains('js-contact')) { toast('The contact form opens soon. Please use the editorial address for now.'); }
+  else if (f.classList.contains('js-contact')) {
+    const ok = $('#k-msg').value.trim() && $('#k-email').value && $('#k-email').checkValidity();
+    $('#k-err').textContent = 'Please give a valid email and a message.'; $('#k-err').hidden = !!ok; if (!ok) return;
+    netlifySend(f, $('#k-send'), $('#k-done'), $('#k-err'), 'We could not send your message. Please check your connection and try again, or email hello@synapseconsulting.services.');
+  }
   else if (f.classList.contains('js-ready')) {
     let s = 0; for (let i=0;i<5;i++){ const r = f.querySelector(`input[name=rq${i}]:checked`); s += r ? +r.value : 0; }
     const pct = Math.round(s/10*100); const out = $('#ready-out'); out.hidden = false;
