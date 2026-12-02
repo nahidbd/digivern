@@ -617,7 +617,7 @@ V.contact = () => pagehead('Contact','Contact the editors','Report a problem, pr
       <div class="field"><label for="k-msg">Message</label><textarea id="k-msg" required placeholder="Include a link to the item or source if relevant."></textarea></div>
       <button class="btn" type="submit" style="align-self:flex-start">Send to the editors</button>
     </form>
-    <aside class="card"><h3>Editorial address</h3><p class="mono" style="user-select:all">[editors@cgtk.domain]</p><p class="muted">Corrections are confirmed and logged within 24 hours.</p></aside>
+    <aside class="card"><h3>Editorial address</h3><p class="mono" style="user-select:all"><a href="mailto:hello@synapseconsulting.services">hello@synapseconsulting.services</a></p><p class="muted">Corrections are confirmed and logged within 24 hours.</p></aside>
   </div></section>`;
 
 function authorLine(w){ return [w.author.role, w.author.org, w.author.country].filter(Boolean).map(esc).join(' \u00b7 '); }
