@@ -8,7 +8,14 @@
      standfirst, facts:[[label,value]], factsNote, keynums:[{v,l,c}], charts:[...], body:[{h,p:[...]}], policy:{rows}, implementation:{rows},
      voices:[...], watch:[...], sources:[[title, publisher and date, url]]}
    Both country and sector take infographic:{...} (see analysis.js for block types).
-   Shape of sector: {name, tag (SECTORS value in data.js), icon, standfirst, keynums, body, tracker:{cols,rows}, watch, sources} */
+   Shape of sector: {name, tag (SECTORS value in data.js), icon, standfirst, keynums, body, tracker:{cols,rows}, watch, sources}
+   Sector icons: Agriculture 'agri', Education 'edu', Energy & climate 'energy', Fintech & payments 'pay', Government 'gov',
+   Health 'health', Social protection 'social', Telecom 'telecom', Trade & business 'trade'.
+   ORDER (editor's rule, 2 Dec 2026): from January 2027 the Country of the Month and Sector of the Month follow the Countries page
+   and the Sectors page in alphabetical order, one step a month, wrapping round: month m (Jan 2027 = 0) uses country m mod 193 of
+   COUNTRIES sorted by name A–Z and sector m mod 9 of SECTORS sorted A–Z. Jan 2027 Afghanistan + Agriculture, Feb Albania + Education,
+   Mar Algeria + Energy & climate, Apr Andorra + Fintech & payments, May Angola + Government, Jun Antigua and Barbuda + Health,
+   Jul Argentina + Social protection, Aug Armenia + Telecom, Sep Australia + Trade & business, Oct Austria + Agriculture, and so on. */
 (function(){
 const MONTHS = [
 {
@@ -1426,7 +1433,7 @@ const MONTHS = [
 ];
 /* NEXT: the editor's choice for the coming month, e.g. {key:'2026-12', label:'December 2026', country:'zambia', sector:'Health'}.
    On the first day of that month the daily update builds the new month at the top of MONTHS from this choice, then sets NEXT back to null.
-   If NEXT is null when a month starts, the daily update chooses the country and sector itself and builds the new month the same day. */
+   If NEXT is null when a month starts, the daily update uses the alphabetical ORDER above and builds the new month the same day. */
 const NEXT = null;
 window.DV_FOCUS = {MONTHS, NEXT};
 })();
