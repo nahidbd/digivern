@@ -1150,7 +1150,7 @@ function netlifySend(f, btn, done, err, failMsg){
   const onNetlify = /netlify\.app$/.test(location.hostname);
   const body = new URLSearchParams(new FormData(f));
   fetch(onNetlify ? '/' : 'https://digivern.netlify.app/', { method: 'POST', body, ...(onNetlify ? {} : { mode: 'no-cors' }) })
-    .then(r => { if (r.type !== 'opaque' && !r.ok) throw new Error(r.status); f.hidden = true; done.hidden = false; done.scrollIntoView({block:'nearest'}); })
+    .then(r => { if (r.type !== 'opaque' && !r.ok) throw new Error(r.status); f.reset(); err.hidden = true; btn.disabled = false; btn.textContent = label; done.hidden = false; done.scrollIntoView({block:'nearest'}); toast('Sent. Thank you.'); })
     .catch(() => { err.textContent = failMsg; err.hidden = false; btn.disabled = false; btn.textContent = label; });
 }
 document.addEventListener('submit', e => {
