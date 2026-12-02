@@ -85,7 +85,7 @@ V.home = () => {
     ${FOCUS.length ? (() => { const fm = FOCUS[0]; return `<section class="focus-strip" aria-label="Monthly Focus">
       <div class="stack" style="gap:4px;flex:1 1 200px;min-width:0"><span class="kicker">Monthly Focus</span><b style="font-size:1.35rem;font-family:var(--f-display)">${esc(fm.label)}</b><a href="#focus" style="font-weight:700">How it works →</a></div>
       <a class="fs-item" href="#focus-country">${flagImg(fm.country.iso2, fm.country.name, 60)}<span class="stack" style="gap:2px"><span class="eyebrow">Country of the Month</span><b>${esc(fm.country.name)}</b></span></a>
-      <a class="fs-item" href="#focus-sector">${sectorIcon()}<span class="stack" style="gap:2px"><span class="eyebrow">Sector of the Month</span><b>${esc(fm.sector.name)}</b></span></a>
+      <a class="fs-item" href="#focus-sector">${sectorIcon(fm.sector.icon)}<span class="stack" style="gap:2px"><span class="eyebrow">Sector of the Month</span><b>${esc(fm.sector.name)}</b></span></a>
     </section>`; })() : ''}
 
     <div class="boxes">
@@ -870,7 +870,7 @@ function loadStats(){
 const FOCUS = (window.DV_FOCUS && window.DV_FOCUS.MONTHS) || [];
 const focusMonth = key => FOCUS.find(m => m.key === key) || FOCUS[0];
 const flagImg = (iso2, name, w) => `<img class="flag" src="https://flagcdn.com/w320/${esc(iso2)}.png" srcset="https://flagcdn.com/w640/${esc(iso2)}.png 2x" width="${w}" height="${Math.round(w*2/3)}" alt="Flag of ${esc(name)}" loading="lazy">`;
-const sectorIcon = () => `<svg class="sector-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--accent-soft)"/><path d="M32 52V24" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 34c-9 0-14-6-14-14 8 0 14 5 14 14zM32 30c0-9 6-15 15-15 0 9-6 15-15 15z" fill="var(--accent)"/><path d="M18 52h28" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>`;
+const sectorIcon = (icon) => icon === 'pay' ? `<svg class="sector-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--accent-soft)"/><rect x="14" y="20" width="36" height="24" rx="4" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="M14 28h36" stroke="var(--accent)" stroke-width="4"/><path d="M20 38h10" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>` : `<svg class="sector-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--accent-soft)"/><path d="M32 52V24" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 34c-9 0-14-6-14-14 8 0 14 5 14 14zM32 30c0-9 6-15 15-15 0 9-6 15-15 15z" fill="var(--accent)"/><path d="M18 52h28" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>`;
 function focusSources(list, key){
   return `<ol class="srclist">${list.map((s,i)=>`<li id="src-${key}-${i+1}"><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[0])}</a> <span class="muted">${esc(s[1])}</span></li>`).join('')}</ol>`;
 }
@@ -900,7 +900,7 @@ V.focus = param => {
           <div class="row" style="gap:16px;align-items:center">${flagImg(c.iso2, c.name, 84)}<div class="stack" style="gap:2px"><h2 style="margin:0">${esc(c.name)}</h2><span class="mono muted">${esc(c.region).toUpperCase()} · CAPITAL ${esc(c.capital).toUpperCase()}</span></div></div>
           <p class="muted">${esc(c.standfirst)}</p><span class="row" style="gap:6px;margin-top:auto"><span class="badge b-plain">${cNews.length} news items</span><span class="badge b-plain">${c.sources.length} sources</span></span><b>Read the ${esc(c.name)} focus →</b></a>
         <a class="card focus-card" href="#focus-sector"><span class="eyebrow" style="color:var(--red)">Sector of the Month</span>
-          <div class="row" style="gap:16px;align-items:center">${sectorIcon()}<div class="stack" style="gap:2px"><h2 style="margin:0">${esc(x.name)}</h2><span class="mono muted">GLOBAL COVERAGE</span></div></div>
+          <div class="row" style="gap:16px;align-items:center">${sectorIcon(x.icon)}<div class="stack" style="gap:2px"><h2 style="margin:0">${esc(x.name)}</h2><span class="mono muted">GLOBAL COVERAGE</span></div></div>
           <p class="muted">${esc(x.standfirst)}</p><span class="row" style="gap:6px;margin-top:auto"><span class="badge b-plain">${sNews.length} news items</span><span class="badge b-plain">${x.sources.length} sources</span></span><b>Read the ${esc(x.name)} focus →</b></a>
       </div>
       <div class="how"><span class="eyebrow">How the Monthly Focus works</span><p>A new country and a new sector are chosen on the first day of each month. During the month the daily update searches more widely for them, including the country’s own news outlets and official sites, and adds more items, profile updates and analysis. Every figure links to a numbered source. At the end of the month the pages stay online in the archive.</p></div>
@@ -983,7 +983,7 @@ function focusSector(m){
   const news = SORTED.filter(n => n.sector === x.tag);
   const nav = [['f-overview','Overview'],['f-tracker',x.tracker.title],['f-news','News this month'],['f-watch','What to watch'],['f-sources','Sources']];
   return `<div class="pagehead focus-head"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / <a href="#focus">Monthly Focus</a> / ${esc(x.name)}</p>
-    <div class="row" style="gap:22px;align-items:center">${sectorIcon()}<div class="stack" style="gap:8px;flex:1 1 380px;min-width:0"><span class="eyebrow" style="color:var(--red)">Sector of the Month · ${esc(m.label)}</span><h1>${esc(x.name)}</h1></div></div>
+    <div class="row" style="gap:22px;align-items:center">${sectorIcon(x.icon)}<div class="stack" style="gap:8px;flex:1 1 380px;min-width:0"><span class="eyebrow" style="color:var(--red)">Sector of the Month · ${esc(m.label)}</span><h1>${esc(x.name)}</h1></div></div>
     <p class="focus-lede">${esc(x.standfirst)}</p>
     <p class="mono muted">${cur?'GLOBAL COVERAGE · LAST UPDATE '+esc(UPDATED).toUpperCase():'ARCHIVED FOCUS · '+esc(m.label).toUpperCase()} · ${x.sources.length} SOURCES</p>
     <div class="row"><a class="btn btn-line" href="#news" data-act="gosector" data-v="${esc(x.tag)}">All ${esc(x.tag.toLowerCase())} news</a><a class="btn btn-line" href="#focus-country${cur?'':'-'+m.key}">Country of the Month: ${esc(m.country.name)}</a></div></div></div>
