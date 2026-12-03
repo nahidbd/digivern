@@ -81,3 +81,9 @@ A scheduled task updates `data.js` every morning:
 6. Set `UPDATED` to the day's date, check the site still loads, and push to `main`.
 
 Items go live automatically. The Editor-in-Chief reviews them after publication; corrections are logged within 24 hours.
+
+## Caching and fresh content
+
+- `_headers` makes browsers check every file with the server on each visit (`Cache-Control: no-cache`). Unchanged files return a small "304 Not Modified", so pages stay fast, and anything newly published appears on the next load.
+- `tools/build-seo.mjs` (run by the "Build static pages" workflow after every content or code change) stamps each script and stylesheet link with a fingerprint of the file (`app.js?v=<hash>`), so a changed file is always fetched fresh. Never edit the `?v=` values by hand.
+- The same build writes `version.json` and `<meta name="site-version">` in `index.html`. `update-check.js` compares them in open tabs: when a reader returns to the tab, restores it with the back button, or keeps it open (checked every 15 minutes), it shows a "New updates have been published · Refresh" bar, and reloads by itself if the reader was away for 30 minutes or more.

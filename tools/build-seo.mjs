@@ -18,6 +18,13 @@ const SITE = 'https://govtec.org';
 const NAME = 'GovTec';
 const FULL = 'GovTec, the Governance & Technology Centre';
 
+import crypto from 'node:crypto';
+// Content fingerprints for cache busting: every asset URL gets ?v=<hash of the file>, so browsers fetch a file again as soon as it changes.
+const ASSETS = ['data.js', 'images.js', 'analysis.js', 'events.js', 'focus.js', 'app.js', 'lang.js', 'update-check.js', 'theme.css', 'pages.css'];
+const H = Object.fromEntries(ASSETS.filter(f => fs.existsSync(path.join(ROOT, f))).map(f => [f, crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 10)]));
+const SITE_VERSION = crypto.createHash('sha256').update(JSON.stringify(H)).digest('hex').slice(0, 12);
+const stamp = html => html.replace(/((?:src|href)=")(\/?)([a-z0-9-]+\.(?:js|css))(?:\?v=[^"]*)?"/g, (m, a, slash, f) => H[f] ? `${a}${slash}${f}?v=${H[f]}"` : m);
+
 const window = {};
 const ctx = vm.createContext({ window, console });
 for (const f of ['data.js', 'images.js', 'analysis.js', 'focus.js', 'events.js', 'i18n.js'])
@@ -105,8 +112,8 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="alternate" type="application/rss+xml" title="${NAME} news and analysis" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Montserrat:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/theme.css?v=${H['theme.css']}">
+<link rel="stylesheet" href="/pages.css?v=${H['pages.css']}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="sp">
@@ -713,7 +720,11 @@ let index = fs.readFileSync(indexPath, 'utf8');
 const latest = `<!--SEO:LATEST--><noscript><section class="wrap" style="padding:24px 0"><h2>Latest news</h2><ul>${newsList.slice(0, 30).map(n => `<li><a href="/news/${n.id}/">${esc(n.title)}</a> (${esc(n.date)})</li>`).join('')}</ul><h2>Analysis</h2><ul>${AN.map(a => `<li><a href="/analysis/${a.id}/">${esc(a.title)}</a></li>`).join('')}</ul><p><a href="/news/">All news</a> · <a href="/analysis/">All analysis</a> · <a href="/countries/">Country profiles</a> · <a href="/focus/">Monthly Focus</a> · <a href="/events/">Events</a> · <a href="/funding/">Grants, fellowships and jobs</a> · <a href="/policy-tracker/">Policy &amp; Law Tracker</a> · <a href="/glossary/">Glossary</a></p><p>Topics: ${D.THEMES.map(t => `<a href="/topics/${t.id}/">${esc(t.label)}</a>`).join(' · ')}</p><p>Regions: ${REGIONS.map(r => `<a href="/regions/${slug(r)}/">${esc(r)}</a>`).join(' · ')}</p><p>${LANGS.map(l => `<a href="/${l}/" hreflang="${l}" lang="${l}">${esc(LANGNAME[l])}</a>`).join(' · ')}</p></section></noscript><!--/SEO:LATEST-->`;
 if (!/<!--SEO:LATEST-->[\s\S]*?<!--\/SEO:LATEST-->/.test(index)) throw new Error('index.html has no SEO:LATEST markers');
 index = index.replace(/<!--SEO:LATEST-->[\s\S]*?<!--\/SEO:LATEST-->/, () => latest);
+index = stamp(index).replace(/<meta name="site-version" content="[^"]*">/, `<meta name="site-version" content="${SITE_VERSION}">`);
+if (!index.includes(`content="${SITE_VERSION}"`)) throw new Error('index.html has no <meta name="site-version">');
 out.set('index.html', index);
+out.set('404.html', stamp(fs.readFileSync(path.join(ROOT, '404.html'), 'utf8')));
+out.set('version.json', JSON.stringify({ v: SITE_VERSION }) + '\n');
 
 /* ---------- write, removing pages whose item no longer exists ---------- */
 for (const dir of ['news', 'analysis', 'countries', 'focus', 'events', 'funding', 'topics', 'sectors', 'regions', ...LANGS.flatMap(l => [`${l}/news`, `${l}/regions`])]) {

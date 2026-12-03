@@ -4,10 +4,11 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cache-Control: no-cache, must-revalidate
 
-/*.js
-  Cache-Control: no-cache, must-revalidate
-/*.html
-  Cache-Control: no-cache, must-revalidate
-/
-  Cache-Control: no-cache, must-revalidate
+# Every file is checked with the server on each visit ("no-cache" means "ask first", not "never store").
+# Unchanged files come back as a tiny "304 Not Modified", so pages stay fast, but anything newly
+# published is fetched at once. version.json is never stored, so open tabs can see new updates.
+/version.json
+  ! Cache-Control
+  Cache-Control: no-store, max-age=0
