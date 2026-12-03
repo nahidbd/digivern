@@ -2,7 +2,7 @@
 
 > Global news and intelligence on e-governance, digital public infrastructure (digital ID, digital payments, data exchange, civil registration), AI governance, cybersecurity and the digitalisation of sectors (fintech and payments, health, education, agriculture, social protection, telecom, trade, energy). Every item is written from original sources (governments, central banks, regulators, UN agencies, the World Bank, expert bodies and major media) and links to them. Free for everyone; content in English, with French, Spanish and Arabic versions of recent news.
 
-Updated 2 Dec 2026. 192 news items, 6 in-depth analyses, 34 full country profiles and pages for all 193 UN member states, 77 upcoming events and 84 open grants, fellowships and jobs.
+Updated 3 Dec 2026. 198 news items, 6 in-depth analyses, 35 full country profiles and pages for all 193 UN member states, 78 upcoming events and 89 open grants, fellowships and jobs.
 
 ## Main sections
 - [News](https://govtec.org/news/): daily news, newest first
@@ -27,6 +27,12 @@ Updated 2 Dec 2026. 192 news items, 6 in-depth analyses, 34 full country profile
 - [A health card for 200 million people: what Bangladesh can learn from India, the UK and Singapore](https://govtec.org/analysis/a2/) (2 Nov 2026): Bangladesh has promised every citizen an e-health card by 2028, linked to a national health database, and has doubled its health budget. Other countries show that the card is the easy part. Linking records, getting…
 
 ## Latest news
+- [Kenya and European partners launch second phase of the Digital Transformation Center, focused on AI, digital jobs and DPI](https://govtec.org/news/n196/) (2 Dec 2026)
+- [Kenya’s bank-owned Pesalink opens its API to fintechs so apps can pay bank accounts without M-PESA](https://govtec.org/news/n195/) (2 Dec 2026)
+- [EU ban on AI ‘nudification’ apps and AI-made child abuse material starts to apply](https://govtec.org/news/n194/) (2 Dec 2026)
+- [ECB’s first digital euro progress report sets a pilot with 36 payment firms for late 2027 but names no launch date](https://govtec.org/news/n193/) (2 Dec 2026)
+- [Ukraine launches ‘ePonds’ digital map of 38,000 water-body plots to attract aquaculture investors](https://govtec.org/news/n198/) (1 Dec 2026)
+- [Bangladesh Bank launches BARTA platform for local letters of credit and bars banks from charging for it](https://govtec.org/news/n197/) (30 Nov–1 Dec 2026)
 - [Indonesia fast-tracks a law to make the national ID number the single key to at least 22 public services](https://govtec.org/news/n192/) (28 Nov–2 Dec 2026)
 - [India’s UPI handles 24.72 billion payments worth ₹31.13 lakh crore in November, a record 824 million a day](https://govtec.org/news/n191/) (1 Dec 2026)
 - [US cyber agency CISA warns that AI ‘agentic offensive frameworks’ have been used in numerous attacks on government agencies](https://govtec.org/news/n190/) (30 Nov–1 Dec 2026)
@@ -46,9 +52,3 @@ Updated 2 Dec 2026. 192 news items, 6 in-depth analyses, 34 full country profile
 - [Australia’s Senate passes a digital duty of care law, with fines of up to 5% of global revenue for platforms](https://govtec.org/news/n173/) (27 Nov 2026)
 - [Florida will require ID.me face and ID checks for people applying for food aid, cash assistance and Medicaid](https://govtec.org/news/n174/) (25–27 Nov 2026)
 - [MTN seeks banking and financial licences in Nigeria, Ghana and Rwanda to move its mobile money arm into lending](https://govtec.org/news/n175/) (26 Nov 2026)
-- [Moldova’s parliament backs a free, voluntary digital identity wallet on the EVO government app in first reading](https://govtec.org/news/n176/) (26 Nov 2026)
-- [Italy’s cabinet moves to allow each citizen only one personal SPID digital identity to curb fraud](https://govtec.org/news/n177/) (26 Nov 2026)
-- [Sri Lanka’s state fuel company says automation and an AI dispatch queue helped cut its staff from 3,292 to 2,031](https://govtec.org/news/n169/) (27 Nov 2026)
-- [Somalia moves aviation licensing online with SOFIA, a platform aligned with East African safety oversight rules](https://govtec.org/news/n171/) (26–27 Nov 2026)
-- [Maharashtra launches 174 online services across three state portals and gives departments until 26 January to go digital](https://govtec.org/news/n170/) (26–27 Nov 2026)
-- [Maharashtra has given AgriStack digital farmer IDs to 1.44 crore farmers, the second-highest number of any Indian state](https://govtec.org/news/n166/) (26 Nov 2026)
