@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://govtec.org/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/news/n199/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/news/n200/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://govtec.org/news/n199/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://govtec.org/img/n199.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/news/n200/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://govtec.org/img/n200.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/news/n204/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://govtec.org/news/n201/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://govtec.org/news/n202/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://govtec.org/news/n201/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n201.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/news/n202/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n202.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/news/n203/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://govtec.org/news/n196/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n196.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/news/n195/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n195.webp</image:loc></image:image></url>
@@ -590,11 +590,11 @@
 <url><loc>https://govtec.org/regions/middle-east/</loc><lastmod>2026-11-09</lastmod></url>
 <url><loc>https://govtec.org/regions/global/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://govtec.org/regions/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/fr/news/n199/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/fr/news/n200/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://govtec.org/fr/news/n199/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://govtec.org/img/n199.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/fr/news/n200/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://govtec.org/img/n200.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/fr/news/n204/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://govtec.org/fr/news/n201/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://govtec.org/fr/news/n202/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://govtec.org/fr/news/n201/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n201.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/fr/news/n202/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n202.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/fr/news/n203/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://govtec.org/fr/news/n196/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n196.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/fr/news/n195/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n195.webp</image:loc></image:image></url>
@@ -675,11 +675,11 @@
 <url><loc>https://govtec.org/fr/regions/middle-east/</loc></url>
 <url><loc>https://govtec.org/fr/regions/global/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://govtec.org/fr/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/es/news/n199/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/es/news/n200/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://govtec.org/es/news/n199/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://govtec.org/img/n199.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/es/news/n200/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://govtec.org/img/n200.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/es/news/n204/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://govtec.org/es/news/n201/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://govtec.org/es/news/n202/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://govtec.org/es/news/n201/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n201.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/es/news/n202/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n202.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/es/news/n203/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://govtec.org/es/news/n196/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n196.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/es/news/n195/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n195.webp</image:loc></image:image></url>
@@ -760,11 +760,11 @@
 <url><loc>https://govtec.org/es/regions/middle-east/</loc></url>
 <url><loc>https://govtec.org/es/regions/global/</loc><lastmod>2026-11-24</lastmod></url>
 <url><loc>https://govtec.org/es/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/ar/news/n199/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://govtec.org/ar/news/n200/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://govtec.org/ar/news/n199/</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://govtec.org/img/n199.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/ar/news/n200/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://govtec.org/img/n200.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/ar/news/n204/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://govtec.org/ar/news/n201/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://govtec.org/ar/news/n202/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://govtec.org/ar/news/n201/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n201.webp</image:loc></image:image></url>
+<url><loc>https://govtec.org/ar/news/n202/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n202.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/ar/news/n203/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://govtec.org/ar/news/n196/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n196.webp</image:loc></image:image></url>
 <url><loc>https://govtec.org/ar/news/n195/</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://govtec.org/img/n195.webp</image:loc></image:image></url>
